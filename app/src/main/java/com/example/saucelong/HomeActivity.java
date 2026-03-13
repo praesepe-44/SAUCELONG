@@ -65,6 +65,12 @@ public class HomeActivity extends AppCompatActivity {
                 return;
             }
 
+            //new - character limit
+            if (objectName.trim().length() > 30) {
+                editTextName.setError("Too long for sauce :(");
+                return;
+            }
+
             String lengthInput = editTextLength.getText().toString().trim();
 
             if (lengthInput.isEmpty()) {
@@ -85,7 +91,7 @@ public class HomeActivity extends AppCompatActivity {
             //dynamic text
             String text = objectName + " is " + result;
 
-            //loading image in  not so big
+            //loading image in not so big
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inSampleSize = 4;
             Bitmap bitmap = BitmapFactory.decodeResource(getResources(), R.drawable.result2, options);
